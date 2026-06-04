@@ -1,852 +1,2155 @@
-[Bloomberg News Scraper](https://apify.com/romy/bloomberg-news-scraper?fpr=data)
+[Bloomberg News Scraper](https://apify.com/ahmed_jasarevic/bloomberg-news-scraper?fpr=data)
 
-Bloomberg News Scraper is an advanced scraper that allows you to access and extract content from Bloomberg News, even for articles that usually require a subscription. This scraper uses bypass techniques to circumvent the "Subscribe now for uninterrupted access" restriction imposed by Bloomberg.
+# Bloomberg Full Content & API Scraper
 
-## 🎯 Features
+A powerful, high-performance Apify Actor designed to bypass common scraping obstacles and extract **100% of data** from Bloomberg articles. Unlike standard scrapers, this tool hooks directly into Bloomberg's internal Mobile API to deliver comprehensive metadata alongside a perfectly cleaned full-text article body.
 
-- **Bypass Paywall**: Access articles without a subscription.
-- **Scrape Latest News**: Fetch the latest news from Bloomberg.
-- **Complete Data Extraction**: Includes title, author, publication date, and full article content.
-- **Structured Output Format**: JSON format for easy further analysis.
+## 🚀 Key Features
 
-## 🚀 How to Use
+- **Recursive Deep Extraction:** Never miss a word. Our recursive logic ensures that text hidden inside nested links (anchors), bold tags, or italics is fully captured.
+- **Complete API Metadata:** Extracts every single data point provided by the Bloomberg backend—ad parameters, SEO keywords, content tags, market sentiment, and more.
+- **Smart Layout:** Optimized JSON structure with the Title and Full Cleaned Content at the top for immediate readability.
+- **Anti-Bot Resilience:** Utilizes `got-scraping` with intelligent browser fingerprinting to minimize blocks and "soft-blocks."
 
-1. **Run the Scraper**: Use the Apify Console or API to run the scraper.
-2. **Get Results**: Once scraping is complete, the data will be available in JSON format.
+---
 
-## 📌 Example Output
+## 📥 Input
 
-![Screenshot_20250203_000000.png](https://images.apifyusercontent.com/gbZHXK6bOoO1Q_3dCd2cjay0R5OHapx7q0QEQ6e61no/w:1800/cb:1/aHR0cHM6Ly9pLmltZ2hpcHBvLmNvbS9maWxlcy9qRkg3MzIzUGlvLnBuZw.webp)
+The Actor accepts a JSON object with the following properties:
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| **startUrls** | `array` | **Yes** | A list of Bloomberg article URLs to be processed. Supports both raw strings and Apify Request objects. |
+
+**Example Input:**
 
 ```
 {
-  "id": "2025-02-02/hong-kong-listed-chinese-stocks-brace-for-trump-tariffs-impact",
-  "title": "Hong Kong-Listed Chinese Stocks Brace for Trump Tariffs’ Impact",
-  "summary": "",
-  "secondaryBrands": ["markets"],
-  "internalID": "SR16UBT0AFB400",
-  "byline": "Abhishek Vishnoi",
-  "archived": false,
-  "longURL": "https://www.bloomberg.com/news/articles/2025-02-02/hong-kong-listed-chinese-stocks-brace-for-trump-tariffs-impact",
-  "shortURL": "https://www.bloomberg.com/news/articles/2025-02-02/hong-kong-listed-chinese-stocks-brace-for-trump-tariffs-impact",
-  "authoredRegion": "AMER",
-  "primarySite": "markets",
-  "brand": "markets",
-  "primaryCategory": "Personal Finance",
-  "attributor": "bn",
-  "published": 1738481712,
-  "updatedAt": 1738481712,
-  "resourceType": "Story",
-  "resourceId": "SR16UBT0AFB400",
-  "wordCount": 902,
-  "premium": false,
-  "readings": [
-    {
-      "url": "https://assets.bwbx.io/s3/readings/SR16UBT0AFB41738510368020.mp3",
-      "voice": "Matthew",
-      "durationMs": 330168
-    }
-  ],
-  "type": "article",
-  "card": "article",
-  "abstract": [],
-  "adParams": {
-    "dfpTarget": {
-      "contextRegion": "Asia",
-      "contextTopics": "emerging-markets,brics,stocks,government,personal-finance,well-spent,emerging-markets-economics,global-trade,chief-executive-officer,c-suite,consumer-discretionary,e-commerce,utilities,infrastructure",
-      "contextClassification": "politics,finance",
-      "contextPeople": "1252249",
-      "contextCountry": "CN,HK",
-      "contextTagTypes": "Topic",
-      "adCode": "bloomberg/markets/article",
-      "suid": "SR16UBT0AFB400",
-      "currentResource": "Story|SR16UBT0AFB400",
-      "ni": "ADVISE,ALTNRG,ASIA,ASIASTK,ASSETMGMT,BUSINESS,CMD,EQUITYKEY,FIN,MARKETS,NRG,NRGEFF,NRGKEY,NRGMARKET,OIL,OILMARKET,POL,TEC",
-      "tagr": "",
-      "kwl": "biz_generic,biz_saudiaramco,biz_ibm2,biz_vacheron_2021,biz_rolex,biz_vac2022,biz_eyemea2023,biz_googlebrandsafety,biz_workdayus24,biz_workday24,biz_zegnafeb2024,biz_ubsfeb2024,biz_alliancebernstein,biz_workday2024,biz_chase_keyword_exclusion_list_1,biz_microsoftcopilot,biz_BofA-Applied_Publisher_Keyword_Exclusion_list_52924,biz_mercuryjuly_aug_2024,biz_trump,biz_trumpshot,biz_att24,biz_election2024_inv,biz_inflectionai24,biz_chanel102124,biz_richemont,biz_invesco_election2024,biz_bankofamericaemea08162024,biz_chaseunitedcard25,biz_jpm2025,biz_zegna2025",
-      "sites": "markets",
-      "isWeekend": false,
-      "thematic": "markets,financial-advising,c-suite,lifestyle,business,finance,policy-politics,industries,greener-living,alternatives,technology,energy",
-      "url": "/2025-02-02/hong-kong-listed-chinese-stocks-brace-for-trump-tariffs-impact",
-      "record": ""
-    }
-  },
-  "securityIDs": [],
-  "topics": [
-    {
-      "id": "stocks",
-      "name": "Stocks",
-      "referringId": "mobile://topics/stocks",
-      "links": {
-        "self": {
-          "href": "/wssmobile/v1/sites/MARKETS/topics/stocks"
-        }
-      }
-    },
-    {
-      "id": "chief-executive-officer",
-      "name": "Chief Executive Officer",
-      "referringId": "mobile://topics/chief-executive-officer",
-      "links": {
-        "self": {
-          "href": "/wssmobile/v1/sites/MARKETS/topics/chief-executive-officer"
-        }
-      }
-    }
-  ],
-  "components": [
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Chinese stocks listed in Hong Kong will come under renewed pressure when they resume trading on Monday following a three-session break, after US President Donald Trump fired the first salvo of his tariff war."
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Fears of rising levies had already helped push the MSCI China Index into a bear market last month. On Saturday, Trump ordered general tariffs of 25% on Canada and Mexico and 10% on China, to come into effect on Tuesday, while promising a similar move later for the European Union. The Nasdaq Golden Dragon Index fell 3.5% on Friday, marking its worst day in seven weeks. "
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "The new tariffs might curtail China’s products exports, dragging on the country’s already struggling economy. Online merchants such as Alibaba Group Holding Ltd. and Asia’s broader chip industry are more vulnerable than others. China on Sunday vowed countermeasures and said it would file a "
-        },
-        {
-          "role": "anchor",
-          "parts": [
-            {
-              "role": "text",
-              "text": "complaint"
-            }
-          ],
-          "links": {
-            "self": {
-              "href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2025-02-02%2Fchina-vows-measures-to-counter-us-tariffs-threatens-wto-action"
-            }
-          }
-        },
-        {
-          "role": "text",
-          "text": " with the World Trade Organization."
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "“China’s nascent recovery signs could be disrupted,” said "
-        },
-        {
-          "role": "text",
-          "text": "Charu Chanana"
-        },
-        {
-          "role": "text",
-          "text": ", chief investment strategist at Saxo Markets. The government “will have to strike a balance between responding to domestic and external headwinds,” she added."
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Trump’s actions potentially mark the beginning of a series of threatened trade attacks, though he has so far scaled back his planned actions against China. An executive order he signed on his first day in office, calling for a series of trade review reports by April 1, could lead to further action. Other Asian economies also may be vulnerable as they account for a significant portion of the increase in US imports in recent years. An exodus of foreign investors from the region’s equities since Trump’s election win, could accelerate."
-        }
-      ]
-    },
-    {
-      "id": "425839402",
-      "role": "image",
-      "imageURLs": {
-        "default": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iNZ0v_OAvKVQ/v3/600x-1.png",
-        "large": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iNZ0v_OAvKVQ/v3/-1x-1.png"
-      },
-      "size": "small",
-      "credit": "",
-      "caption": "",
-      "toasterChart": {
-        "url": "https://www.bloomberg.com/toaster/v2/charts/e74a5e45e8852c0e1a7c0375bc2c87a7.html?hideTitles=false&brand=markets&webTheme=light&noPadding=true"
-      }
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Here are the stocks and sectors likely to react the most to prolonged trade wars and tariffs."
-        }
-      ]
-    },
-    {
-      "role": "h3",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Online Retailers"
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Trump’s new trade levies include a broadside against e-commerce, with apparent plans to extinguish a long-held tariff exemption for packages worth less than $800. He curtailed so-called de-minimis exemptions for small parcels and packages sent to the US from Canada and China, effectively applying tariffs more widely, though the scope of the measure wasn’t immediately clear."
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "The decision appears to be primarily targeted at reducing duty-free shipments from China, which will hurt online retailers and e-commerce platforms like Alibaba."
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Goods such as clothing, accessories, home goods, electronics and small durable items from Shein and Temu alone account for 30% of all so-called de-minimis shipments, according to research from Pablo Fajgelbaum at University of California, Los Angeles and Amit Khandelwal at Yale University."
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Read: "
-        },
-        {
-          "role": "anchor",
-          "parts": [
-            {
-              "role": "text",
-              "text": "Trump Tariffs Target Loophole Used by Chinese Online Retailers"
-            }
-          ],
-          "links": {
-            "self": {
-              "href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2025-02-02%2Ftrump-tariffs-target-loophole-used-by-chinese-online-retailers"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "role": "h3",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Chips"
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Semiconductor makers with sales to China, including Taiwan Semiconductor Manufacturing Co. and Samsung Electronics Co., will be in focus as Trump said he’d tax chips — repeating that vow after his meeting Friday with Nvidia Corp. Chief Executive Officer Jensen Huang. "
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Meanwhile, shares of Chinese chipmakers such as Semiconductor Manufacturing International Corp. may rise, if tariffs are seen fanning the nation’s quest for industrial self-sufficiency. "
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Read: "
-        },
-        {
-          "role": "anchor",
-          "parts": [
-            {
-              "role": "text",
-              "text": "DeepSeek Renews Focus on China’s Self-Reliance Bid: Taking Stock"
-            }
-          ],
-          "links": {
-            "self": {
-              "href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Fterminal%2FSQRRG6T0G1KW"
-            }
-          },
-          "text": "DeepSeek Renews Focus on China’s Self-Reliance Bid: Taking Stock"
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Chips have been at the center of the ongoing tech rivalry between the US and China, with Washington implementing tighter export controls aimed at limiting the flow of advanced components to China. In response, Beijing has enacted its own restrictions."
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "This back-and-forth is likely to escalate given that Chinese startup DeepSeek’s low-cost artificial intelligence model is being seen by many as a threat to US dominance in the technology."
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Morgan Stanley strategists including "
-        },
-        {
-          "role": "text",
-          "text": "Daniel Blake"
-        },
-        {
-          "role": "text",
-          "text": " reiterated caution on semiconductors, hardware, China, Taiwan and Korea in a note dated Feb. 1, citing broader risks from approaching tariffs and potential investigations into China. "
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "“Taiwan and Korea are most exposed in terms of total revenue share from exports to the US. While they are not facing the first phase of tariff announcements, we note the momentum towards both a universal tariff and tariffs on essential goods, including semiconductors,” they said."
-        }
-      ]
-    },
-    {
-      "role": "h3",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Mexico Exposure, Resources "
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Asian auto stocks with exposure to Mexico, such as Korea’s HL Mando Co. and Kia Corp. will be on investors’ radar. EV bellwether BYD Co., which is looking to build its first Mexican manufacturing plant, will also be in focus. "
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Mexico’s president on Sunday called for retaliatory tariffs and other non-tariff measures on the US, while opening the door for the two sides to cooperate on security and public health issues."
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Among other themes at risk, Trump has also threatened to impose tariffs on a wide range of imports in the coming months, including on steel, aluminum, copper, oil and gas, and pharmaceuticals."
-        }
-      ]
-    },
-    {
-      "role": "h3",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Green Energy "
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Stocks associated with green energy remain vulnerable as Trump has prioritized the production of fossil fuels, reduced the focus on environmental issues, and threatened to review a consumer tax credit designed to encourage electric vehicle usage. "
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "Shares of Korean electric-vehicle battery manufacturers like Samsung SDI Co. and LG Chem Ltd. have dropped more than 25% each since Trump’s election victory on Nov. 5, compounded by already bleak sales forecasts."
-        }
-      ]
-    },
-    {
-      "role": "p",
-      "parts": [
-        {
-          "role": "text",
-          "text": "The outlook is also grim for Chinese solar companies such as Longi Green Energy Technology Co., which have faced scrutiny from the U.S. for years while dominating global markets with lower-priced products."
-        }
-      ]
-    },
-    {
-      "role": "webview",
-      "html": "<table><tr><th class=\"news-rsf-table-string\">Read more about Trump’s tariff war&nbsp;</th></tr><tr><td class=\"news-rsf-table-string\"><p><a href=\"https://www.bloomberg.com/news/articles/2025-02-01/trump-hits-china-canada-mexico-with-tariffs-to-open-trade-war\" title=\"Trump Hits China, Canada, Mexico With Tariffs in Trade War (4)\" itemscope=\"itemscope\" itemprop=\"StoryLink\"><meta itemprop=\"type\" content=\"StoryLink\"><meta itemprop=\"suid\" content=\"SR14S8DWRGG0\">Trump Hits China, Canada, Mexico With Tariffs in Trade War&nbsp;</meta></meta></a></p><p><a href=\"https://www.bloomberg.com/news/articles/2025-01-31/autos-chipmakers-china-stocks-brace-for-impact-as-tariffs-loom\" title=\"Autos, Chipmakers, China Stocks Brace for Impact as Tariffs Loom\" itemscope=\"itemscope\" itemprop=\"StoryLink\"><meta itemprop=\"type\" content=\"StoryLink\"><meta itemprop=\"suid\" content=\"SQZ1MZT0AFB4\">Autos, Chipmakers, China Stocks Brace for Impact as Tariffs Loom</meta></meta></a></p><p><a href=\"https://www.bloomberg.com/news/articles/2025-01-31/as-trump-tariffs-near-world-braces-for-stock-market-spillover\" title=\"As Trump Tariffs Near, World Braces for Stock Market Spillover\" itemscope=\"itemscope\" itemprop=\"StoryLink\"><meta itemprop=\"type\" content=\"StoryLink\"><meta itemprop=\"suid\" content=\"SQYYG7T0G1KW\">As Trump Tariffs Near, World Braces for Stock Market Spillover</meta></meta></a></p><p><a href=\"https://www.bloomberg.com/news/terminal/SR14EGDWX2PS\" title=\"GLOBAL REACT: Trump Tariffs Risk 1.2% US GDP Hit, 0.7% PCE Boost\" itemscope=\"itemscope\" itemprop=\"StoryLink\">Tariffs Seen Disrupting Oil Market, Raising US Pump Prices</a></p></td></tr></table>"
-    }
-  ],
-  "themedImages": [
-    {
-      "id": "425839402",
-      "themes": [
-        {
-          "id": "white_background",
-          "imageURLs": {
-            "default": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iNZ0v_OAvKVQ/v3/pidjEfPlU1QWZop3vfGKsrX.ke8XuWirGYh1PKgEw44kE/600x-1.png",
-            "large": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iNZ0v_OAvKVQ/v3/pidjEfPlU1QWZop3vfGKsrX.ke8XuWirGYh1PKgEw44kE/-1x-1.png"
-          }
-        }
-      ]
-    }
-  ],
-  "newsletterToutLabel": "null",
-  "isMetered": true,
-  "disableAds": false,
-  "contentTags": [
-    {
-      "id": "3890001",
-      "type": "Person",
-      "derivedScore": 0.35824832922968697,
-      "directScore": 0.35824832922968697
-    },
-    {
-      "id": "1782546",
-      "type": "Person",
-      "derivedScore": 0.4882166725290186,
-      "directScore": 0.4882166725290186
-    },
-    {
-      "id": "1252249",
-      "type": "Person",
-      "derivedScore": 9.138382092808678,
-      "directScore": 9.138382092808678
-    },
-    {
-      "id": "trade-war",
-      "type": "Topic",
-      "derivedScore": 1.169043319627067,
-      "directScore": 0.03341540626099191
-    },
-    {
-      "id": "public-health",
-      "type": "Topic",
-      "derivedScore": 0.20242701371790361,
-      "directScore": 0.20242701371790361
-    },
-    {
-      "id": "hardware",
-      "type": "Topic",
-      "derivedScore": 0.34945480126626804,
-      "directScore": 0.34945480126626804
-    },
-    {
-      "id": "artificial-intelligence",
-      "type": "Topic",
-      "derivedScore": 0.38199085473091804,
-      "directScore": 0.38199085473091804
-    },
-    {
-      "id": "startups",
-      "type": "Topic",
-      "derivedScore": 0.38691523039043263,
-      "directScore": 0.38691523039043263
-    },
-    {
-      "id": "renewable-energy",
-      "type": "Topic",
-      "derivedScore": 0.3976433345058037,
-      "directScore": 0.3976433345058037
-    },
-    {
-      "id": "government",
-      "type": "Topic",
-      "derivedScore": 6,
-      "directScore": 0.8199085473091804
-    },
-    {
-      "id": "imports",
-      "type": "Topic",
-      "derivedScore": 0.9129440731621526,
-      "directScore": 0.9129440731621526
-    },
-    {
-      "id": "bear-market",
-      "type": "Topic",
-      "derivedScore": 0.9683432993316918,
-      "directScore": 0.9683432993316918
-    },
-    {
-      "id": "exports",
-      "type": "Topic",
-      "derivedScore": 1.2033063665142456,
-      "directScore": 1.2033063665142456
-    },
-    {
-      "id": "e-commerce",
-      "type": "Topic",
-      "derivedScore": 1.27981005979599,
-      "directScore": 1.27981005979599
-    },
-    {
-      "id": "chief-executive-officer",
-      "type": "Topic",
-      "derivedScore": 2.0946183608863875,
-      "directScore": 2.0946183608863875
-    },
-    {
-      "id": "stocks",
-      "type": "Topic",
-      "derivedScore": 9.056785192985473,
-      "directScore": 9.056785192985473
-    },
-    {
-      "id": "Europe",
-      "type": "Region",
-      "derivedScore": 0.9178684488216673,
-      "directScore": 0.9178684488216673
-    },
-    {
-      "id": "Asia",
-      "type": "Region",
-      "derivedScore": 9.40881062121885,
-      "directScore": 1.0196975026380584
-    },
-    {
-      "id": "TW",
-      "type": "Country",
-      "derivedScore": 0.875196846475461,
-      "directScore": 0.6712979247274007
-    },
-    {
-      "id": "CA",
-      "type": "Country",
-      "derivedScore": 1.6190643686246922,
-      "directScore": 1.6190643686246922
-    },
-    {
-      "id": "MX",
-      "type": "Country",
-      "derivedScore": 1.7465705240942668,
-      "directScore": 1.7465705240942668
-    },
-    {
-      "id": "HK",
-      "type": "Country",
-      "derivedScore": 3.6696036807831405,
-      "directScore": 3.6332843954385803
-    },
-    {
-      "id": "CN",
-      "type": "Country",
-      "derivedScore": 9.057861413999296,
-      "directScore": 9.057861413999296
-    },
-    {
-      "id": "beijing",
-      "type": "City",
-      "derivedScore": 0.40485402743580723,
-      "directScore": 0.40485402743580723
-    },
-    {
-      "id": "los-angeles",
-      "type": "City",
-      "derivedScore": 0.5538163911361238,
-      "directScore": 0.5538163911361238
-    },
-    {
-      "id": "world-trade-organization",
-      "type": "Organization",
-      "derivedScore": 0.8621174815335912,
-      "directScore": 0.8621174815335912
-    },
-    {
-      "id": "washington",
-      "type": "Location",
-      "derivedScore": 0.42595849454801266,
-      "directScore": 0.42595849454801266
-    },
-    {
-      "id": "california",
-      "type": "Location",
-      "derivedScore": 0.5557509672880759,
-      "directScore": 0.5557509672880759
-    },
-    {
-      "id": "051910:KS",
-      "type": "Company",
-      "derivedScore": 0.10640168835736898,
-      "directScore": 0.10640168835736898
-    },
-    {
-      "id": "1211:HK",
-      "type": "Company",
-      "derivedScore": 0.24903271192402393,
-      "directScore": 0.24903271192402393
-    },
-    {
-      "id": "000270:KS",
-      "type": "Company",
-      "derivedScore": 0.258353851565248,
-      "directScore": 0.258353851565248
-    },
-    {
-      "id": "MS:US",
-      "type": "Company",
-      "derivedScore": 0.36475553992261694,
-      "directScore": 0.36475553992261694
-    },
-    {
-      "id": "981:HK",
-      "type": "Company",
-      "derivedScore": 0.47748856841364756,
-      "directScore": 0.47748856841364756
-    },
-    {
-      "id": "NVDA:US",
-      "type": "Company",
-      "derivedScore": 0.49472388322194866,
-      "directScore": 0.49472388322194866
-    },
-    {
-      "id": "2330:TT",
-      "type": "Company",
-      "derivedScore": 0.523214913823426,
-      "directScore": 0.523214913823426
-    },
-    {
-      "id": "005930:KS",
-      "type": "Company",
-      "derivedScore": 0.6255715793176222,
-      "directScore": 0.6255715793176222
-    },
-    {
-      "id": "BABA:US",
-      "type": "Company",
-      "derivedScore": 1.4722124516355963,
-      "directScore": 1.4722124516355963
-    },
-    {
-      "id": "HG1:COM",
-      "type": "Commodity",
-      "derivedScore": 0.17288075976081604,
-      "directScore": 0.17288075976081604
-    },
-    {
-      "id": "CL1:COM",
-      "type": "Commodity",
-      "derivedScore": 0.17745339430179388,
-      "directScore": 0.17745339430179388
-    },
-    {
-      "id": "finance",
-      "type": "Classification",
-      "derivedScore": 9.064130327106975,
-      "directScore": 0
-    },
-    {
-      "id": "energy",
-      "type": "Classification",
-      "derivedScore": 0.17745339430179388,
-      "directScore": 0
-    },
-    {
-      "id": "greener-living",
-      "type": "Topic",
-      "derivedScore": 0.3976433345058037,
-      "directScore": 0
-    },
-    {
-      "id": "c-suite",
-      "type": "Topic",
-      "derivedScore": 2.0946183608863875,
-      "directScore": 0
-    },
-    {
-      "id": "utilities",
-      "type": "Topic",
-      "derivedScore": 1.2213741699135394,
-      "directScore": 0
-    },
-    {
-      "id": "healthcare",
-      "type": "Classification",
-      "derivedScore": 0.20242701371790361,
-      "directScore": 0
-    },
-    {
-      "id": "esg-concerns",
-      "type": "Topic",
-      "derivedScore": 0.3976433345058037,
-      "directScore": 0
-    },
-    {
-      "id": "infrastructure",
-      "type": "Topic",
-      "derivedScore": 1.2213741699135394,
-      "directScore": 0
-    },
-    {
-      "id": "climate-change",
-      "type": "Topic",
-      "derivedScore": 0.3976433345058037,
-      "directScore": 0
-    },
-    {
-      "id": "megacity",
-      "type": "Topic",
-      "derivedScore": 0.7017957450829686,
-      "directScore": 0
-    },
-    {
-      "id": "futures-markets",
-      "type": "Topic",
-      "derivedScore": 0.26166637093454026,
-      "directScore": 0
-    },
-    {
-      "id": "US",
-      "type": "Country",
-      "derivedScore": 1.597653735260835,
-      "directScore": 0
-    },
-    {
-      "id": "personal-finance",
-      "type": "Topic",
-      "derivedScore": 2.427603690218003,
-      "directScore": 0
-    },
-    {
-      "id": "commodity-futures",
-      "type": "Topic",
-      "derivedScore": 0.26166637093454026,
-      "directScore": 0
-    },
-    {
-      "id": "global-trade",
-      "type": "Topic",
-      "derivedScore": 2.1239761157038513,
-      "directScore": 0
-    },
-    {
-      "id": "markets",
-      "type": "Classification",
-      "derivedScore": 1.8764221343866212,
-      "directScore": 0
-    },
-    {
-      "id": "politics",
-      "type": "Classification",
-      "derivedScore": 9.177906546536525,
-      "directScore": 0
-    },
-    {
-      "id": "emerging-markets",
-      "type": "Topic",
-      "derivedScore": 9.200058227634852,
-      "directScore": 0
-    },
-    {
-      "id": "US",
-      "type": "Region",
-      "derivedScore": 2.8636507306677066,
-      "directScore": 0
-    },
-    {
-      "id": "well-spent",
-      "type": "Topic",
-      "derivedScore": 2.427603690218003,
-      "directScore": 0
-    },
-    {
-      "id": "brics",
-      "type": "Topic",
-      "derivedScore": 9.057861413999296,
-      "directScore": 0
-    },
-    {
-      "id": "KR",
-      "type": "Country",
-      "derivedScore": 0.6787415954688386,
-      "directScore": 0
-    },
-    {
-      "id": "materials",
-      "type": "Topic",
-      "derivedScore": 0.10640168835736898,
-      "directScore": 0
-    },
-    {
-      "id": "esg",
-      "type": "Topic",
-      "derivedScore": 0.3976433345058037,
-      "directScore": 0
-    },
-    {
-      "id": "consumer-discretionary",
-      "type": "Topic",
-      "derivedScore": 1.5159291591874584,
-      "directScore": 0
-    },
-    {
-      "id": "emerging-markets-economics",
-      "type": "Topic",
-      "derivedScore": 2.180656516737216,
-      "directScore": 0
-    },
-    {
-      "id": "technology",
-      "type": "Classification",
-      "derivedScore": 1.2546828688428866,
-      "directScore": 0
-    }
-  ],
-  "followAuthorDetails": {
-    "enabled": true,
-    "authorId": "19683550",
-    "authorName": "Abhishek Vishnoi"
-  },
-  "collections": {
-    "record": {},
-    "weekend": {}
-  }
+  "startUrls": [
+    { "url": "https://www.bloomberg.com/news/articles/2026-04-15/asml-raises-2026-sales-forecast-as-ai-demand-fuels-growth" }
+  ]
 }
 ```
 
-## 🛠️ Support
+---
 
-If you encounter any issues or have questions, please reach out via the Apify Console or the Apify community forum.
+## 📤 Output
+
+The Actor stores results in a Dataset where each item is a detailed JSON object. We prioritize the most important fields at the top, followed by the full raw API dump.
+
+**Output Structure:**
+
+- **id**: Unique internal Bloomberg identifier.
+- **title**: The headline of the article.
+- **full_content**: The entire article body, cleaned and formatted (no missing words from links).
+- **aiSummary**: AI-generated bullet points from the source.
+- **byline**: Author information.
+- **adParams**: Deep technical data used for advertising/targeting (valuable for SEO analysis).
+- **contentTags**: High-quality tags including Topics, Locations, and Companies mentioned.
+- **...and more**: Every other field from the original Bloomberg API response (refer to `ne.txt` for the full schema).
+
+**Example Output (Truncated):**
+
+```
+{
+	"id": "2026-04-15/asml-raises-2026-sales-forecast-as-ai-investment-fuels-growth",
+	"title": "ASML Raises 2026 Sales Forecast as AI Demand Fuels Growth",
+	"description_full_cleaned": "ASML Holding NV raised its full-year sales forecast as the surge in global artificial intelligence spending fuels semiconductor production and boosts demand for the company’s advanced chipmaking machines.\n\nNet sales will be between €36 billion ($42.4 billion) to €40 billion this year, the Dutch company said in a statement Wednesday. That compares to a previous range of €34 billion to €39 billion.\n\nASML’s customers are racing to ramp up chip production this year to meet demand from big tech companies building out AI capacity. US tech firms have pledged more than half a trillion dollars in capital spending in 2026, and ASML is the only company that makes the advanced lithography machines that are necessary to produce the cutting-edge semiconductors they need.\n\n“We expect in fact that the supply will not meet the demand for the foreseeable future,” Chief Executive Officer Christophe Fouquet said in a video released with the results. “This is creating a strong constraint in the end markets from AI to mobile and PC.”\n\nThe improved outlook was tempered by a weaker-than-expected sales forecast in the second quarter. ASML, Europe’s most valuable company, sees net sales in the second quarter of €8.4 billion to €9 billion. That compares to analyst estimates of €9.07 billion, according to data compiled by Bloomberg.\n\nASML’s shares gained 0.4% to €1,289.40 at 9:11 a.m. in Amsterdam. The stock has risen 40% this year as some of the world’s biggest companies, including Microsoft Corp. and Alphabet Inc., and startups like OpenAI and Anthropic PBC plan to spend trillions of dollars on infrastructure to support AI software. \n\nTo accommodate the boom, ASML customers like chipmakers Taiwan Semiconductor Manufacturing Co. and Samsung Electronics. Co. are investing in production. TSMC in January announced capital spending of as much as $56 billion for this year. South Korean chipmaker SK Hynix Inc. outlined plans to spend about $8 billion on ASML’s cutting-edge tools in a deal that runs through 2027. \n\nASML expects to produce at least 60 of its second-most advanced tools, known as low NA extreme ultraviolet lithography machines, this year. “We’re increasing our move rate really quarter on quarter,” Chief Financial Officer Roger Dassen said in the video, adding that the company can produce at least 80 low NA EUV units in 2027. \n\n“ASML is expanding its capacity but stopped short of committing to 90 EUV low NA for 2027,” Barclays analysts including Simon Coles said in a note. Investors have been preoccupied with potential semiconductor supply constraints in recent months and ASML’s ability to provide tools to keep pace with chipmakers’ demand.\n\nRead More: US Lawmakers Propose Crackdown on Chip Tool Sales to China \n\nThe toolmaker also faces geopolitical headwinds in China, its largest market last year. US lawmakers this month proposed legislation that would curb sales of all of ASML’s deep ultraviolet immersion lithography, or immersion DUV, tools to China and includes banning engineers from servicing tools at certain facilities there.\n\nASML has never been able to sell its most-advanced EUV tools to China due to US restrictions aimed at curtailing Beijing’s technology advances. The Dutch government imposed export controls on some DUV machines to the country in 2024. \n\n“We expect that the bandwidth in our 2026 guidance accommodates potential outcomes of ongoing discussions around export controls,” Fouquet said.\n\nChina accounted for 19% of net system sales in the first quarter, down from 36% in the fourth quarter. The company has previously said it expects China to contribute about 20% of its revenue.\n\nThe company expects its less advanced non-extreme ultraviolet lithography, or non-EUV, business to increase, in contrast to expectations from its most recent outlook.\n\n“The upside seems to be coming mainly in immersion lithography where ASML was previously expecting a decline due to a fall in China sales, but is now expecting an almost flattish trend,” Jefferies International analyst Janardan Menon said in a note. This could partially reflect accelerated buying in anticipation of new US curbs, he added.\n\nASML net sales last quarter rose 13% from a year earlier to €8.77 billion, meeting analyst estimates. South Korea was ASML’s largest market in the period. Net income was up 17% to €2.76 billion. \n\nWednesday’s report didn’t include orders, a widely-scrutinized metric that was seen as a key indicator of customer demand. ASML said in early 2025 it would drop the metric this year, arguing that was volatile and didn’t accurately reflect business momentum. \n\nASML in January announced plans to cut about 1,700 jobs, mainly in its technology and IT units. Fouquet said at the time the company needed to be more “agile.”",
+	"summary": "",
+	"secondaryBrands": [
+		"technology"
+	],
+	"internalID": "TDH4Z5KK3NY900",
+	"byline": "Sarah Jacob",
+	"archived": false,
+	"longURL": "https://www.bloomberg.com/news/articles/2026-04-15/asml-raises-2026-sales-forecast-as-ai-investment-fuels-growth",
+	"shortURL": "https://www.bloomberg.com/news/articles/2026-04-15/asml-raises-2026-sales-forecast-as-ai-investment-fuels-growth",
+	"authoredRegion": "AMER",
+	"primarySite": "technology",
+	"aiSummary": [
+		"ASML Holding NV raised its full-year sales forecast to between €36 billion to €40 billion due to a surge in global artificial intelligence spending.",
+		"The company's customers are racing to ramp up chip production to meet demand from big tech companies building out AI capacity, with US tech firms pledging more than half a trillion dollars in capital spending in 2026.",
+		"ASML expects to produce at least 60 of its second-most advanced tools this year and at least 80 in 2027, but faces geopolitical headwinds in China, its largest market last year."
+	],
+	"brand": "technology",
+	"primaryCategory": "Technology",
+	"attributor": "bn",
+	"published": 1776229786,
+	"updatedAt": 1776237150,
+	"resourceType": "Story",
+	"resourceId": "TDH4Z5KK3NY900",
+	"wordCount": 861,
+	"premium": false,
+	"readings": [],
+	"type": "article",
+	"card": "article",
+	"abstract": [],
+	"adParams": {
+		"dfpTarget": {
+			"contextClassification": "technology",
+			"contextTopics": "infrastructure,utilities,artificial-intelligence,commodities-markets,emerging-markets,emerging-markets-economics,brics,capital-spending,c-suite",
+			"contextRegion": "Europe,Asia",
+			"contextCountry": "NL,CN,KR",
+			"contextTickers": "ASML:NA,005930:KS,MSFT:US,GOOGL:US,1892140D:US,2330:TT,000660:KS,2426480D:FP,BARC:LN",
+			"contextTagTypes": "Topic",
+			"adCode": "bloomberg/technology/ai/article",
+			"suid": "TDH4Z5KK3NY900",
+			"currentResource": "Story|TDH4Z5KK3NY900",
+			"ni": "AI,ASIA,BUSINESS,CMD,EQUITYKEY,GLOBALMACR,ITSVC,NRGKEY,RATESKEY,TEC",
+			"tagr": "",
+			"kwl": "BIZ_bmc2026,amazonjob,biz_AmericanAirlines,biz_Kyndryl,biz_barclays2025,biz_chanel102124,biz_chaseunitedcard25,biz_dellnvidiafeb2025,biz_generic,biz_goldman_brandsafety_2024,biz_googlenov24,biz_informatica,biz_jpmfeb2025,biz_microsoftcopilot,biz_morgan_stanley_2025,biz_morganstanley_2025,biz_morganstanley_2026,biz_morganstanley_firmwide2026,biz_morganstanley_msim2026,biz_outage,biz_panerai25,biz_richemont,biz_rolex,biz_salesforcejan25,biz_sap25,biz_saudiaramco,biz_ubsfeb2024,biz_vacheron_2021,bw_hsbcgpb2025,hermes2026,hsbcgis2026,test_2205",
+			"sites": "technology",
+			"isWeekend": false,
+			"thematic": "technology,ai,innovative-tech,c-suite,lifestyle,markets,policy-politics,industries,business,finance,energy",
+			"language": "ENGLISH",
+			"url": "/2026-04-15/asml-raises-2026-sales-forecast-as-ai-investment-fuels-growth",
+			"record": "tech-company-earnings"
+		}
+	},
+	"securityIDs": [
+		"ASML:NA"
+	],
+	"topics": [
+		{
+			"id": "artificial-intelligence",
+			"name": "Artificial Intelligence",
+			"referringId": "mobile://topics/artificial-intelligence",
+			"links": {
+				"self": {
+					"href": "/wssmobile/v1/sites/TECHNOLOGY/topics/artificial-intelligence"
+				}
+			}
+		}
+	],
+	"components": [
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "ASML Holding NV",
+							"security": {
+								"text": "ASML Holding NV (ASML)",
+								"ticker": "ASML:NA",
+								"template": "Stock",
+								"name": "ASML Holding NV",
+								"tickerName": "ASML:NA",
+								"watchlist": true,
+								"symbol": "ASML",
+								"eqtIndex": false
+							}
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fquote%2FASML%3ANA"
+						},
+						"ticker": {
+							"href": "/wssmobile/v1/security/ticker/full?id=asml%3ana"
+						}
+					}
+				},
+				{
+					"role": "text",
+					"text": " raised its full-year sales forecast as the surge in global artificial intelligence spending fuels semiconductor production and boosts demand for the company’s advanced chipmaking machines."
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "Net sales will be between €36 billion ($42.4 billion) to €40 billion this year, the Dutch company said in a "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "statement"
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Fterminal%2FTDIR7Z33O5C2"
+						}
+					},
+					"text": "statement"
+				},
+				{
+					"role": "text",
+					"text": " Wednesday. That compares to a previous range of €34 billion to €39 billion."
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "ASML’s customers are racing to ramp up chip production this year to meet demand from big tech companies building out AI capacity. US tech firms have "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "pledged"
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2026-02-06%2Fhow-much-is-big-tech-spending-on-ai-computing-a-staggering-650-billion-in-2026"
+						}
+					}
+				},
+				{
+					"role": "text",
+					"text": " more than half a trillion dollars in capital spending in 2026, and ASML is the only company that makes the advanced lithography machines that are necessary to produce the cutting-edge semiconductors they need."
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "“We expect in fact that the supply will not meet the demand for the foreseeable future,” Chief Executive Officer "
+				},
+				{
+					"role": "text",
+					"text": "Christophe Fouquet"
+				},
+				{
+					"role": "text",
+					"text": " said in a video released with the results. “This is creating a strong constraint in the end markets from AI to mobile and PC.”"
+				}
+			]
+		},
+		{
+			"role": "video",
+			"imageURLs": {
+				"default": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/irzDtdNQNbeY/v3/600x-1.jpg",
+				"large": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/irzDtdNQNbeY/v3/-1x-1.jpg"
+			},
+			"links": {
+				"self": {
+					"href": "/wssmobile/v1/videos/453919318?idType=AVMM"
+				}
+			},
+			"anchor": {
+				"URL": "bbg://news/video/453919318"
+			},
+			"credit": "Source: Bloomberg",
+			"caption": "WATCH: ASML raised its full-year sales forecast, with net sales expected to be between €36 billion to €40 billion this year. Charlotte Hughes-Morgan reports."
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "The improved outlook was tempered by a weaker-than-expected sales forecast in the second quarter. ASML, Europe’s most valuable company, sees net sales in the second quarter of €8.4 billion to €9 billion. That compares to analyst estimates of €9.07 billion, according to data compiled by Bloomberg."
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "ASML’s shares gained 0.4% to €1,289.40 at 9:11 a.m. in Amsterdam. The stock has risen 40% this year as some of the world’s biggest companies, including "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "Microsoft Corp.",
+							"security": {
+								"text": "Microsoft Corp. (MSFT)",
+								"ticker": "MSFT:US",
+								"template": "Stock",
+								"name": "Microsoft Corp",
+								"tickerName": "MSFT:US",
+								"watchlist": true,
+								"symbol": "MSFT",
+								"eqtIndex": false
+							}
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fquote%2FMSFT%3AUS"
+						},
+						"ticker": {
+							"href": "/wssmobile/v1/security/ticker/full?id=msft%3aus"
+						}
+					}
+				},
+				{
+					"role": "text",
+					"text": " and "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "Alphabet Inc.",
+							"security": {
+								"text": "Alphabet Inc. (GOOGL)",
+								"ticker": "GOOGL:US",
+								"template": "Stock",
+								"name": "Alphabet Inc",
+								"tickerName": "GOOGL:US",
+								"watchlist": true,
+								"symbol": "GOOGL",
+								"eqtIndex": false
+							}
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fquote%2FGOOGL%3AUS"
+						},
+						"ticker": {
+							"href": "/wssmobile/v1/security/ticker/full?id=googl%3aus"
+						}
+					}
+				},
+				{
+					"role": "text",
+					"text": ", and startups like "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "OpenAI",
+							"security": {
+								"text": "OpenAI (C)",
+								"ticker": "C:US",
+								"template": "Stock",
+								"name": "Citigroup Inc",
+								"tickerName": "C:US",
+								"watchlist": true,
+								"symbol": "C",
+								"eqtIndex": false
+							}
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fquote%2FC%3AUS"
+						},
+						"ticker": {
+							"href": "/wssmobile/v1/security/ticker/full?id=c%3aus"
+						}
+					}
+				},
+				{
+					"role": "text",
+					"text": " and "
+				},
+				{
+					"role": "text",
+					"text": "Anthropic PBC"
+				},
+				{
+					"role": "text",
+					"text": " plan to spend trillions of dollars on infrastructure to support AI software. "
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "To accommodate the boom, ASML customers like chipmakers "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "Taiwan Semiconductor Manufacturing Co.",
+							"security": {
+								"text": "Taiwan Semiconductor Manufacturing Co. (TSM)",
+								"ticker": "TSM:US",
+								"template": "Stock",
+								"name": "Taiwan Semiconductor Manufacturing Co Ltd",
+								"tickerName": "TSM:US",
+								"watchlist": true,
+								"symbol": "TSM",
+								"eqtIndex": false
+							}
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fquote%2FTSM%3AUS"
+						},
+						"ticker": {
+							"href": "/wssmobile/v1/security/ticker/full?id=tsm%3aus"
+						}
+					}
+				},
+				{
+					"role": "text",
+					"text": " and "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "Samsung Electronics. Co.",
+							"security": {
+								"text": "Samsung Electronics. Co. (005930)",
+								"ticker": "005930:KS",
+								"template": "Stock",
+								"name": "Samsung Electronics Co Ltd",
+								"tickerName": "005930:KS",
+								"watchlist": true,
+								"symbol": "005930",
+								"eqtIndex": false
+							}
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fquote%2F005930%3AKS"
+						},
+						"ticker": {
+							"href": "/wssmobile/v1/security/ticker/full?id=005930%3aks"
+						}
+					}
+				},
+				{
+					"role": "text",
+					"text": " are investing in production. TSMC in January announced capital spending of as much as $56 billion for this year. South Korean chipmaker "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "SK Hynix Inc.",
+							"security": {
+								"text": "SK Hynix Inc. (000660)",
+								"ticker": "000660:KS",
+								"template": "Stock",
+								"name": "SK hynix Inc",
+								"tickerName": "000660:KS",
+								"watchlist": true,
+								"symbol": "000660",
+								"eqtIndex": false
+							}
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fquote%2F000660%3AKS"
+						},
+						"ticker": {
+							"href": "/wssmobile/v1/security/ticker/full?id=000660%3aks"
+						}
+					}
+				},
+				{
+					"role": "text",
+					"text": " outlined plans to "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "spend"
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2026-03-24%2Fsk-hynix-to-buy-8-billion-of-top-end-asml-chipmaking-gear"
+						}
+					}
+				},
+				{
+					"role": "text",
+					"text": " about $8 billion on ASML’s cutting-edge tools in a deal that runs through 2027. "
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "ASML expects to produce at least 60 of its second-most advanced tools, known as low NA extreme ultraviolet lithography machines, this year. “We’re increasing our move rate really quarter on quarter,” Chief Financial Officer "
+				},
+				{
+					"role": "text",
+					"text": "Roger Dassen"
+				},
+				{
+					"role": "text",
+					"text": " said in the video, adding that the company can produce at least 80 low NA EUV units in 2027. "
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "“ASML is expanding its capacity but stopped short of committing to 90 EUV low NA for 2027,” Barclays analysts including "
+				},
+				{
+					"role": "text",
+					"text": "Simon Coles"
+				},
+				{
+					"role": "text",
+					"text": " said in a note. Investors have been preoccupied with potential semiconductor supply constraints in recent months and ASML’s ability to provide tools to keep pace with chipmakers’ demand."
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "Read More: "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "US Lawmakers Propose Crackdown on Chip Tool Sales to China "
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2026-04-02%2Fus-lawmakers-propose-crackdown-on-sales-of-chip-tools-to-china"
+						}
+					}
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "The toolmaker also faces geopolitical headwinds in China, its largest market last year. US lawmakers this month proposed legislation that would curb sales of all of ASML’s deep ultraviolet immersion lithography, or immersion DUV, tools to China and includes banning engineers from servicing tools at certain facilities there."
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "ASML has never been able to sell its most-advanced EUV tools to China due to US restrictions aimed at curtailing Beijing’s technology advances. The Dutch government "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "imposed"
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2024-09-06%2Fnetherlands-aligns-export-controls-with-us-on-some-asml-machines"
+						}
+					}
+				},
+				{
+					"role": "text",
+					"text": " export controls on some DUV machines to the country in 2024. "
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "“We expect that the bandwidth in our 2026 guidance accommodates potential outcomes of ongoing discussions around export controls,” Fouquet said."
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "China accounted for 19% of net system sales in the first quarter, down from 36% in the fourth quarter. The company has previously said it expects China to contribute about 20% of its revenue."
+				}
+			]
+		},
+		{
+			"role": "blockquote",
+			"parts": [
+				{
+					"role": "text",
+					"parts": [
+						{
+							"role": "text",
+							"text": "What Bloomberg Intelligence Says"
+						}
+					]
+				},
+				{
+					"role": "text",
+					"parts": [
+						{
+							"role": "text",
+							"text": "ASML can achieve its upgraded sales target of €36-€40 billion in 2026, about 4% higher at the midpoint from the previous €34-€39 billion. The company said the revised goal considered the possibility of further controls on China exports, indicating the impact is expected to be limited. Robust demand for ASML’s lithography tools can continue into 2027 due to rising AI chip demand. — "
+						},
+						{
+							"role": "text",
+							"parts": [
+								{
+									"role": "text",
+									"text": "BI analysts "
+								}
+							]
+						},
+						{
+							"role": "text",
+							"parts": [
+								{
+									"role": "text",
+									"parts": [
+										{
+											"role": "text",
+											"text": "Masahiro Wakasugi"
+										}
+									]
+								}
+							]
+						},
+						{
+							"role": "text",
+							"parts": [
+								{
+									"role": "text",
+									"text": " and "
+								}
+							]
+						},
+						{
+							"role": "text",
+							"parts": [
+								{
+									"role": "text",
+									"parts": [
+										{
+											"role": "text",
+											"text": "Takumi Okano"
+										}
+									]
+								}
+							]
+						},
+						{
+							"role": "text",
+							"text": " "
+						}
+					]
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "The company expects its less advanced non-extreme ultraviolet lithography, or non-EUV, business to increase, in contrast to expectations from its most recent outlook."
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "“The upside seems to be coming mainly in immersion lithography where ASML was previously expecting a decline due to a fall in China sales, but is now expecting an almost flattish trend,” Jefferies International analyst "
+				},
+				{
+					"role": "text",
+					"text": "Janardan Menon"
+				},
+				{
+					"role": "text",
+					"text": " said in a note. This could partially reflect accelerated buying in anticipation of new US curbs, he added."
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "ASML net sales last quarter rose 13% from a year earlier to €8.77 billion, meeting analyst estimates. South Korea was ASML’s largest market in the period. Net income was up 17% to €2.76 billion. "
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "Wednesday’s report didn’t include orders, a widely-scrutinized metric that was seen as a key indicator of customer demand. ASML "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "said"
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2025-01-29%2Fasml-orders-beat-estimates-as-concern-over-deepseek-s-ai-grows"
+						}
+					}
+				},
+				{
+					"role": "text",
+					"text": " in early 2025 it would drop the metric this year, arguing that was volatile and didn’t accurately reflect business momentum. "
+				}
+			]
+		},
+		{
+			"role": "p",
+			"parts": [
+				{
+					"role": "text",
+					"text": "ASML in January announced plans to "
+				},
+				{
+					"role": "anchor",
+					"parts": [
+						{
+							"role": "text",
+							"text": "cut"
+						}
+					],
+					"links": {
+						"self": {
+							"href": "/wssmobile/v1/stories/find?url=https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2026-01-28%2Fasml-plans-about-1-700-job-cuts-in-netherlands-us-as-sales-boom"
+						}
+					}
+				},
+				{
+					"role": "text",
+					"text": " about 1,700 jobs, mainly in its technology and IT units. Fouquet said at the time the company needed to be more “agile.”"
+				}
+			]
+		},
+		{
+			"role": "correction",
+			"parts": [
+				{
+					"role": "text",
+					"text": "("
+				},
+				{
+					"role": "text",
+					"parts": [
+						{
+							"role": "text",
+							"text": "Updates starting with shares in the sixth paragraph."
+						}
+					]
+				},
+				{
+					"role": "text",
+					"text": ")"
+				}
+			]
+		}
+	],
+	"themedImages": [],
+	"links": {
+		"ticker": {
+			"href": "/wssmobile/v1/security/ticker/compact?id=googl%3aus,msft%3aus,asml%3ana"
+		}
+	},
+	"newsletterToutLabel": "null",
+	"isMetered": true,
+	"disableAds": false,
+	"contentTags": [
+		{
+			"id": "22265117",
+			"type": "Person",
+			"derivedScore": 0.5114258734655335,
+			"directScore": 0.5114258734655335
+		},
+		{
+			"id": "15064806",
+			"type": "Person",
+			"derivedScore": 0.552219074598678,
+			"directScore": 0.552219074598678
+		},
+		{
+			"id": "20524437",
+			"type": "Person",
+			"derivedScore": 1.1799811142587346,
+			"directScore": 1.1799811142587346
+		},
+		{
+			"id": "beijing",
+			"type": "City",
+			"derivedScore": 0.378847969782814,
+			"directScore": 0.378847969782814
+		},
+		{
+			"id": "amsterdam",
+			"type": "City",
+			"derivedScore": 0.7125590179414542,
+			"directScore": 0.7125590179414542
+		},
+		{
+			"id": "charlotte",
+			"type": "City",
+			"derivedScore": 0.7865911237016053,
+			"directScore": 0.7865911237016053
+		},
+		{
+			"id": "KR",
+			"type": "Country",
+			"derivedScore": 2.0010398536313594,
+			"directScore": 0.09499527856468366
+		},
+		{
+			"id": "CN",
+			"type": "Country",
+			"derivedScore": 2.749952785646837,
+			"directScore": 2.749952785646837
+		},
+		{
+			"id": "jobs",
+			"type": "Topic",
+			"derivedScore": 0.019830028328611898,
+			"directScore": 0.019830028328611898
+		},
+		{
+			"id": "exports",
+			"type": "Topic",
+			"derivedScore": 0.24570349386213408,
+			"directScore": 0.24570349386213408
+		},
+		{
+			"id": "government",
+			"type": "Topic",
+			"derivedScore": 0.37110481586402266,
+			"directScore": 0.37110481586402266
+		},
+		{
+			"id": "chief-financial-officer",
+			"type": "Topic",
+			"derivedScore": 0.5578847969782814,
+			"directScore": 0.5578847969782814
+		},
+		{
+			"id": "investing",
+			"type": "Topic",
+			"derivedScore": 0.6415486307837582,
+			"directScore": 0.6415486307837582
+		},
+		{
+			"id": "software",
+			"type": "Topic",
+			"derivedScore": 0.6674220963172804,
+			"directScore": 0.6674220963172804
+		},
+		{
+			"id": "infrastructure",
+			"type": "Topic",
+			"derivedScore": 16.858386228903832,
+			"directScore": 0.6728989612842304
+		},
+		{
+			"id": "startups",
+			"type": "Topic",
+			"derivedScore": 0.6874409820585458,
+			"directScore": 0.6874409820585458
+		},
+		{
+			"id": "chief-executive-officer",
+			"type": "Topic",
+			"derivedScore": 0.8411709159584514,
+			"directScore": 0.8411709159584514
+		},
+		{
+			"id": "capital-spending",
+			"type": "Topic",
+			"derivedScore": 1.521813031161473,
+			"directScore": 1.521813031161473
+		},
+		{
+			"id": "artificial-intelligence",
+			"type": "Topic",
+			"derivedScore": 9.244690650973375,
+			"directScore": 9.244690650973375
+		},
+		{
+			"id": "BARC:LN",
+			"type": "Company",
+			"derivedScore": 0.5167138810198301,
+			"directScore": 0.5167138810198301
+		},
+		{
+			"id": "2426480D:FP",
+			"type": "Company",
+			"derivedScore": 0.5533522190745986,
+			"directScore": 0.5533522190745986
+		},
+		{
+			"id": "000660:KS",
+			"type": "Company",
+			"derivedScore": 0.6168083097261567,
+			"directScore": 0.6168083097261567
+		},
+		{
+			"id": "2330:TT",
+			"type": "Company",
+			"derivedScore": 0.6551463644948065,
+			"directScore": 0.6551463644948065
+		},
+		{
+			"id": "1892140D:US",
+			"type": "Company",
+			"derivedScore": 0.6827195467422096,
+			"directScore": 0.6827195467422096
+		},
+		{
+			"id": "GOOGL:US",
+			"type": "Company",
+			"derivedScore": 0.6908404154863078,
+			"directScore": 0.6908404154863078
+		},
+		{
+			"id": "MSFT:US",
+			"type": "Company",
+			"derivedScore": 0.6946175637393768,
+			"directScore": 0.6946175637393768
+		},
+		{
+			"id": "005930:KS",
+			"type": "Company",
+			"derivedScore": 1.9355996222851748,
+			"directScore": 1.9355996222851748
+		},
+		{
+			"id": "ASML:NA",
+			"type": "Company",
+			"derivedScore": 16.745986779981116,
+			"directScore": 16.745986779981116
+		},
+		{
+			"id": "Europe",
+			"type": "Region",
+			"derivedScore": 16.77924942579033,
+			"directScore": 0.7580736543909349
+		},
+		{
+			"id": "finance",
+			"type": "Classification",
+			"derivedScore": 0.5167138810198301,
+			"directScore": 0
+		},
+		{
+			"id": "NL",
+			"type": "Country",
+			"derivedScore": 16.745986779981116,
+			"directScore": 0
+		},
+		{
+			"id": "c-suite",
+			"type": "Topic",
+			"derivedScore": 1.0261722282927401,
+			"directScore": 0
+		},
+		{
+			"id": "utilities",
+			"type": "Topic",
+			"derivedScore": 16.84838349847264,
+			"directScore": 0
+		},
+		{
+			"id": "future-of-work",
+			"type": "Topic",
+			"derivedScore": 0.019830028328611898,
+			"directScore": 0
+		},
+		{
+			"id": "megacity",
+			"type": "Topic",
+			"derivedScore": 0.378847969782814,
+			"directScore": 0
+		},
+		{
+			"id": "US",
+			"type": "Country",
+			"derivedScore": 1.3736483960727108,
+			"directScore": 0
+		},
+		{
+			"id": "global-trade",
+			"type": "Topic",
+			"derivedScore": 0.24570349386213408,
+			"directScore": 0
+		},
+		{
+			"id": "TW",
+			"type": "Country",
+			"derivedScore": 0.6551463644948065,
+			"directScore": 0
+		},
+		{
+			"id": "UK",
+			"type": "Country",
+			"derivedScore": 0.5167138810198301,
+			"directScore": 0
+		},
+		{
+			"id": "GB",
+			"type": "Country",
+			"derivedScore": 0.5167138810198301,
+			"directScore": 0
+		},
+		{
+			"id": "retail",
+			"type": "Topic",
+			"derivedScore": 0.5533522190745986,
+			"directScore": 0
+		},
+		{
+			"id": "FR",
+			"type": "Country",
+			"derivedScore": 0.5533522190745986,
+			"directScore": 0
+		},
+		{
+			"id": "emerging-markets",
+			"type": "Topic",
+			"derivedScore": 3.2457264655045344,
+			"directScore": 0
+		},
+		{
+			"id": "Asia",
+			"type": "Region",
+			"derivedScore": 3.2457264655045344,
+			"directScore": 0
+		},
+		{
+			"id": "commodities-markets",
+			"type": "Topic",
+			"derivedScore": 4.674794974988966,
+			"directScore": 0
+		},
+		{
+			"id": "US",
+			"type": "Region",
+			"derivedScore": 1.3736483960727108,
+			"directScore": 0
+		},
+		{
+			"id": "brics",
+			"type": "Topic",
+			"derivedScore": 2.749952785646837,
+			"directScore": 0
+		},
+		{
+			"id": "software-company",
+			"type": "Topic",
+			"derivedScore": 0.6946175637393768,
+			"directScore": 0
+		},
+		{
+			"id": "consumer-discretionary",
+			"type": "Topic",
+			"derivedScore": 0.5533522190745986,
+			"directScore": 0
+		},
+		{
+			"id": "emerging-markets-economics",
+			"type": "Topic",
+			"derivedScore": 3.2077824584654095,
+			"directScore": 0
+		},
+		{
+			"id": "technology",
+			"type": "Classification",
+			"derivedScore": 17.698861961378068,
+			"directScore": 0
+		},
+		{
+			"id": "future-innovation",
+			"type": "Topic",
+			"derivedScore": 0.019830028328611898,
+			"directScore": 0
+		}
+	],
+	"followAuthorDetails": {
+		"enabled": true,
+		"authorId": "18599952",
+		"authorName": "Sarah Jacob"
+	},
+	"collections": {
+		"record": {
+			"title": "Tech Earnings",
+			"slug": "tech-company-earnings",
+			"navLinks": [
+				{
+					"title": "Micron",
+					"story": {
+						"id": "2026-03-18/micron-gives-upbeat-forecast-after-demand-soars-for-memory-chips",
+						"type": "article",
+						"internalID": "TC25CKKGZAJH00",
+						"title": "Micron’s Capital Spending Growth Overshadows Booming Sales",
+						"summary": "",
+						"autoGeneratedSummary": "Micron Technology Inc. warned that it will need to spend heavily on production to meet burgeoning demand, overshadowing a generally upbeat forecast from the largest US maker of computer memory chips.",
+						"abstract": [],
+						"published": 1773864300,
+						"updatedAt": 1773932177,
+						"wordCount": 617,
+						"premium": false,
+						"label": "AI",
+						"secondaryBrands": [
+							"technology"
+						],
+						"byline": "Dina Bass",
+						"shortURL": "https://www.bloomberg.com/news/articles/2026-03-18/micron-gives-upbeat-forecast-after-demand-soars-for-memory-chips",
+						"longURL": "https://www.bloomberg.com/news/articles/2026-03-18/micron-gives-upbeat-forecast-after-demand-soars-for-memory-chips",
+						"primaryCategory": "Technology",
+						"primarySite": "technology",
+						"eyebrowSite": "technology",
+						"readings": [
+							{
+								"url": "https://assets.bwbx.io/s3/readings/TC5ICQKK3NYB1773932178272.mp3",
+								"voice": "Matthew",
+								"durationMs": 222792
+							}
+						],
+						"collections": {
+							"newsletterEntitlements": [
+								"TECH_NEWSLETTER"
+							]
+						},
+						"authorHeadshot": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/idfahcnrlSQw/v3/80x80.webp",
+						"links": {
+							"self": {
+								"href": "/wssmobile/v1/stories/TC25CKKGZAJH00?updatedAt=2026-03-19T14:56:17.914Z"
+							}
+						},
+						"image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iGhmHpLRuBWE/v0/600x-1.webp",
+						"thumbnailImage": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iGhmHpLRuBWE/v0/360x-1.webp",
+						"aspectRatio": 1.4035088,
+						"card": "article",
+						"contentTags": [
+							{
+								"id": "chief-financial-officer",
+								"type": "Topic"
+							},
+							{
+								"id": "earnings",
+								"type": "Topic"
+							},
+							{
+								"id": "smartphone",
+								"type": "Topic"
+							},
+							{
+								"id": "automotive",
+								"type": "Topic"
+							},
+							{
+								"id": "chief-executive-officer",
+								"type": "Topic"
+							},
+							{
+								"id": "artificial-intelligence",
+								"type": "Topic"
+							},
+							{
+								"id": "capital-spending",
+								"type": "Topic"
+							},
+							{
+								"id": "16136048",
+								"type": "Person"
+							},
+							{
+								"id": "1729604",
+								"type": "Person"
+							},
+							{
+								"id": "1977912",
+								"type": "Person"
+							},
+							{
+								"id": "philadelphia",
+								"type": "City"
+							},
+							{
+								"id": "HPQ:US",
+								"type": "Company"
+							},
+							{
+								"id": "000660:KS",
+								"type": "Company"
+							},
+							{
+								"id": "005930:KS",
+								"type": "Company"
+							},
+							{
+								"id": "NVDA:US",
+								"type": "Company"
+							},
+							{
+								"id": "2586901D:US",
+								"type": "Company"
+							},
+							{
+								"id": "MU:US",
+								"type": "Company"
+							},
+							{
+								"id": "new-york",
+								"type": "Location"
+							},
+							{
+								"id": "markets",
+								"type": "Classification"
+							},
+							{
+								"id": "c-suite",
+								"type": "Topic"
+							},
+							{
+								"id": "utilities",
+								"type": "Topic"
+							},
+							{
+								"id": "emerging-markets",
+								"type": "Topic"
+							},
+							{
+								"id": "Asia",
+								"type": "Region"
+							},
+							{
+								"id": "infrastructure",
+								"type": "Topic"
+							},
+							{
+								"id": "US",
+								"type": "Region"
+							},
+							{
+								"id": "mobile-phones",
+								"type": "Topic"
+							},
+							{
+								"id": "KR",
+								"type": "Country"
+							},
+							{
+								"id": "lifestyle",
+								"type": "Topic"
+							},
+							{
+								"id": "emerging-markets-economics",
+								"type": "Topic"
+							},
+							{
+								"id": "US",
+								"type": "Country"
+							},
+							{
+								"id": "transportation",
+								"type": "Topic"
+							},
+							{
+								"id": "technology",
+								"type": "Classification"
+							}
+						],
+						"isMetered": true,
+						"meta": {
+							"newsletterToutLabel": null,
+							"newsletterSlug": null,
+							"terminalBlogId": null
+						}
+					}
+				},
+				{
+					"title": "Adobe",
+					"story": {
+						"id": "2026-03-12/adobe-announces-ceo-to-step-down-gives-lackluster-forecast",
+						"type": "article",
+						"internalID": "TBSNXMKK3NY900",
+						"title": "Adobe CEO to Step Down in Face of Investor Concerns Over AI",
+						"summary": "",
+						"autoGeneratedSummary": "Adobe Inc. Chief Executive Officer Shantanu Narayen will resign from his position atop the creative software giant amid deep skepticism about the company’s ability to thrive in the AI era.",
+						"abstract": [],
+						"published": 1773346766,
+						"updatedAt": 1773410942,
+						"wordCount": 690,
+						"premium": false,
+						"label": "AI",
+						"secondaryBrands": [
+							"technology"
+						],
+						"byline": "Brody Ford",
+						"shortURL": "https://www.bloomberg.com/news/articles/2026-03-12/adobe-announces-ceo-to-step-down-gives-lackluster-forecast",
+						"longURL": "https://www.bloomberg.com/news/articles/2026-03-12/adobe-announces-ceo-to-step-down-gives-lackluster-forecast",
+						"primaryCategory": "Technology",
+						"primarySite": "technology",
+						"eyebrowSite": "technology",
+						"readings": [
+							{
+								"url": "https://assets.bwbx.io/s3/readings/TBUBI2KJH6V41773618295444.mp3",
+								"voice": "Matthew",
+								"durationMs": 250896
+							}
+						],
+						"collections": {
+							"newsletterEntitlements": [
+								"TECH_NEWSLETTER"
+							]
+						},
+						"authorHeadshot": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iLqiZPwPmDUs/v2/80x80.webp",
+						"links": {
+							"self": {
+								"href": "/wssmobile/v1/stories/TBSNXMKK3NY900?updatedAt=2026-03-13T14:09:02.453Z"
+							}
+						},
+						"image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iUgXNyP83dr4/v0/600x-1.webp",
+						"thumbnailImage": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iUgXNyP83dr4/v0/360x-1.webp",
+						"aspectRatio": 1.5003752,
+						"card": "article",
+						"contentTags": [
+							{
+								"id": "3279606",
+								"type": "Person"
+							},
+							{
+								"id": "21395829",
+								"type": "Person"
+							},
+							{
+								"id": "3224315",
+								"type": "Person"
+							},
+							{
+								"id": "3332391",
+								"type": "Person"
+							},
+							{
+								"id": "new-york",
+								"type": "Location"
+							},
+							{
+								"id": "earnings",
+								"type": "Topic"
+							},
+							{
+								"id": "media",
+								"type": "Topic"
+							},
+							{
+								"id": "social-network",
+								"type": "Topic"
+							},
+							{
+								"id": "c-suite",
+								"type": "Topic"
+							},
+							{
+								"id": "software",
+								"type": "Topic"
+							},
+							{
+								"id": "artificial-intelligence",
+								"type": "Topic"
+							},
+							{
+								"id": "chief-executive-officer",
+								"type": "Topic"
+							},
+							{
+								"id": "GOOGL:US",
+								"type": "Company"
+							},
+							{
+								"id": "FIG:US",
+								"type": "Company"
+							},
+							{
+								"id": "MSFT:US",
+								"type": "Company"
+							},
+							{
+								"id": "TEAM:US",
+								"type": "Company"
+							},
+							{
+								"id": "CRM:US",
+								"type": "Company"
+							},
+							{
+								"id": "ADBE:US",
+								"type": "Company"
+							},
+							{
+								"id": "US",
+								"type": "Region"
+							},
+							{
+								"id": "software-company",
+								"type": "Topic"
+							},
+							{
+								"id": "US",
+								"type": "Country"
+							},
+							{
+								"id": "media-and-entertainment",
+								"type": "Topic"
+							},
+							{
+								"id": "technology",
+								"type": "Classification"
+							}
+						],
+						"isMetered": true,
+						"meta": {
+							"newsletterToutLabel": null,
+							"newsletterSlug": null,
+							"terminalBlogId": null
+						}
+					}
+				},
+				{
+					"title": "Oracle",
+					"story": {
+						"id": "2026-03-10/oracle-posts-strong-cloud-revenue-growth-following-ai-bookings",
+						"type": "article",
+						"internalID": "TBN4YVKK3NYA00",
+						"title": "Oracle Soars on Strong AI Cloud Sales, Fiscal-Year Outlook",
+						"summary": "",
+						"autoGeneratedSummary": "Oracle Corp. shares soared as much as 15% on Wednesday after the software and cloud services company reported strong sales and issued an outlook that suggests little letup in demand for AI computing.",
+						"abstract": [],
+						"published": 1773173730,
+						"updatedAt": 1773238325,
+						"wordCount": 716,
+						"premium": false,
+						"label": "Cloud",
+						"secondaryBrands": [
+							"technology"
+						],
+						"byline": "Brody Ford",
+						"shortURL": "https://www.bloomberg.com/news/articles/2026-03-10/oracle-posts-strong-cloud-revenue-growth-following-ai-bookings",
+						"longURL": "https://www.bloomberg.com/news/articles/2026-03-10/oracle-posts-strong-cloud-revenue-growth-following-ai-bookings",
+						"primaryCategory": "Technology",
+						"primarySite": "technology",
+						"eyebrowSite": "technology",
+						"readings": [
+							{
+								"url": "https://assets.bwbx.io/s3/readings/TBQMK5KJH6V61773287554743.mp3",
+								"voice": "Matthew",
+								"durationMs": 241848
+							}
+						],
+						"collections": {
+							"newsletterEntitlements": [
+								"TECH_NEWSLETTER"
+							]
+						},
+						"authorHeadshot": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iLqiZPwPmDUs/v2/80x80.webp",
+						"links": {
+							"self": {
+								"href": "/wssmobile/v1/stories/TBN4YVKK3NYA00?updatedAt=2026-03-11T14:12:05.239Z"
+							}
+						},
+						"image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iQEbOokqk7m0/v0/600x-1.webp",
+						"thumbnailImage": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iQEbOokqk7m0/v0/360x-1.webp",
+						"aspectRatio": 1.5026296,
+						"card": "article",
+						"contentTags": [
+							{
+								"id": "wall-street",
+								"type": "Topic"
+							},
+							{
+								"id": "capital-markets",
+								"type": "Topic"
+							},
+							{
+								"id": "earnings",
+								"type": "Topic"
+							},
+							{
+								"id": "capital-expenditures",
+								"type": "Topic"
+							},
+							{
+								"id": "cash-flow",
+								"type": "Topic"
+							},
+							{
+								"id": "infrastructure",
+								"type": "Topic"
+							},
+							{
+								"id": "software",
+								"type": "Topic"
+							},
+							{
+								"id": "cloud-computing",
+								"type": "Topic"
+							},
+							{
+								"id": "artificial-intelligence",
+								"type": "Topic"
+							},
+							{
+								"id": "RY:CN",
+								"type": "Company"
+							},
+							{
+								"id": "META:US",
+								"type": "Company"
+							},
+							{
+								"id": "ORCL:US",
+								"type": "Company"
+							},
+							{
+								"id": "20428467",
+								"type": "Person"
+							},
+							{
+								"id": "1491757",
+								"type": "Person"
+							},
+							{
+								"id": "20862416",
+								"type": "Person"
+							},
+							{
+								"id": "new-york",
+								"type": "Location"
+							},
+							{
+								"id": "markets",
+								"type": "Classification"
+							},
+							{
+								"id": "finance",
+								"type": "Classification"
+							},
+							{
+								"id": "US",
+								"type": "Region"
+							},
+							{
+								"id": "CA",
+								"type": "Country"
+							},
+							{
+								"id": "software-company",
+								"type": "Topic"
+							},
+							{
+								"id": "US",
+								"type": "Country"
+							},
+							{
+								"id": "technology",
+								"type": "Classification"
+							}
+						],
+						"isMetered": true,
+						"meta": {
+							"newsletterToutLabel": null,
+							"newsletterSlug": null,
+							"terminalBlogId": null
+						}
+					}
+				},
+				{
+					"title": "TSMC",
+					"story": {
+						"id": "2026-03-10/tsmc-sales-grow-30-on-sustained-global-demand-for-ai-hardware",
+						"type": "article",
+						"internalID": "TBMCIEKJH6V500",
+						"title": "TSMC Sales Jump 30% Though Memory Chip Crunch Saps Mobile Demand",
+						"summary": "",
+						"autoGeneratedSummary": "Taiwan Semiconductor Manufacturing Co.’s sales growth is running behind lofty expectations in 2026, suggesting sky-rocketing memory prices may be hurting even high-end smartphone and PC demand.",
+						"abstract": [],
+						"published": 1773121388,
+						"updatedAt": 1773138964,
+						"wordCount": 413,
+						"premium": false,
+						"label": "Asia",
+						"secondaryBrands": [
+							"technology"
+						],
+						"byline": "Debby Wu and Gao Yuan",
+						"shortURL": "https://www.bloomberg.com/news/articles/2026-03-10/tsmc-sales-grow-30-on-sustained-global-demand-for-ai-hardware",
+						"longURL": "https://www.bloomberg.com/news/articles/2026-03-10/tsmc-sales-grow-30-on-sustained-global-demand-for-ai-hardware",
+						"primaryCategory": "Technology",
+						"primarySite": "technology",
+						"eyebrowSite": "technology",
+						"readings": [
+							{
+								"url": "https://assets.bwbx.io/s3/readings/TBOAYZKJH6V41773185086239.mp3",
+								"voice": "Matthew",
+								"durationMs": 160368
+							}
+						],
+						"collections": {
+							"newsletterEntitlements": [
+								"TECH_NEWSLETTER"
+							]
+						},
+						"links": {
+							"self": {
+								"href": "/wssmobile/v1/stories/TBMCIEKJH6V500?updatedAt=2026-03-10T10:36:04.446Z"
+							}
+						},
+						"image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iZ3g1Xofm9_M/v0/600x-1.webp",
+						"thumbnailImage": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iZ3g1Xofm9_M/v0/360x-1.webp",
+						"aspectRatio": 1.4992504,
+						"card": "article",
+						"contentTags": [
+							{
+								"id": "0390704D:HK",
+								"type": "Company"
+							},
+							{
+								"id": "ORCL:US",
+								"type": "Company"
+							},
+							{
+								"id": "MSFT:US",
+								"type": "Company"
+							},
+							{
+								"id": "META:US",
+								"type": "Company"
+							},
+							{
+								"id": "AMZN:US",
+								"type": "Company"
+							},
+							{
+								"id": "GOOGL:US",
+								"type": "Company"
+							},
+							{
+								"id": "AMD:US",
+								"type": "Company"
+							},
+							{
+								"id": "AAPL:US",
+								"type": "Company"
+							},
+							{
+								"id": "NVDA:US",
+								"type": "Company"
+							},
+							{
+								"id": "2330:TT",
+								"type": "Company"
+							},
+							{
+								"id": "USD:CUR",
+								"type": "Currency"
+							},
+							{
+								"id": "TW",
+								"type": "Country"
+							},
+							{
+								"id": "engineering",
+								"type": "Topic"
+							},
+							{
+								"id": "debt",
+								"type": "Topic"
+							},
+							{
+								"id": "automotive",
+								"type": "Topic"
+							},
+							{
+								"id": "gadgets",
+								"type": "Topic"
+							},
+							{
+								"id": "infrastructure",
+								"type": "Topic"
+							},
+							{
+								"id": "smartphone",
+								"type": "Topic"
+							},
+							{
+								"id": "artificial-intelligence",
+								"type": "Topic"
+							},
+							{
+								"id": "texas",
+								"type": "Location"
+							},
+							{
+								"id": "finance",
+								"type": "Classification"
+							},
+							{
+								"id": "utilities",
+								"type": "Topic"
+							},
+							{
+								"id": "bonds",
+								"type": "Topic"
+							},
+							{
+								"id": "currency",
+								"type": "Topic"
+							},
+							{
+								"id": "lifestyle",
+								"type": "Topic"
+							},
+							{
+								"id": "US",
+								"type": "Country"
+							},
+							{
+								"id": "markets",
+								"type": "Classification"
+							},
+							{
+								"id": "emerging-markets",
+								"type": "Topic"
+							},
+							{
+								"id": "Asia",
+								"type": "Region"
+							},
+							{
+								"id": "HK",
+								"type": "Country"
+							},
+							{
+								"id": "US",
+								"type": "Region"
+							},
+							{
+								"id": "mobile-phones",
+								"type": "Topic"
+							},
+							{
+								"id": "fixed-income",
+								"type": "Topic"
+							},
+							{
+								"id": "software-company",
+								"type": "Topic"
+							},
+							{
+								"id": "consumer-discretionary",
+								"type": "Topic"
+							},
+							{
+								"id": "emerging-markets-economics",
+								"type": "Topic"
+							},
+							{
+								"id": "transportation",
+								"type": "Topic"
+							},
+							{
+								"id": "technology",
+								"type": "Classification"
+							}
+						],
+						"isMetered": true,
+						"meta": {
+							"newsletterToutLabel": null,
+							"newsletterSlug": null,
+							"terminalBlogId": null
+						}
+					}
+				},
+				{
+					"title": "CATL",
+					"story": {
+						"id": "2026-03-09/catl-defies-ev-price-war-as-energy-storage-boom-bolsters-profit",
+						"type": "article",
+						"internalID": "TBKW5ET9NJLS00",
+						"title": "CATL Shares Rally on Profit Beat Fueled by Energy Storage Boom",
+						"summary": "",
+						"autoGeneratedSummary": "Contemporary Amperex Technology Co. Ltd. shares jumped the most in about six months on Tuesday after the world’s largest maker of electric-vehicle batteries’ earnings beat analyst estimates.",
+						"abstract": [],
+						"published": 1773058492,
+						"updatedAt": 1773107238,
+						"wordCount": 497,
+						"premium": false,
+						"franchise": "hyperdrive",
+						"secondaryBrands": [
+							"markets",
+							"business"
+						],
+						"byline": "Bloomberg News",
+						"shortURL": "https://www.bloomberg.com/news/articles/2026-03-09/catl-defies-ev-price-war-as-energy-storage-boom-bolsters-profit",
+						"longURL": "https://www.bloomberg.com/news/articles/2026-03-09/catl-defies-ev-price-war-as-energy-storage-boom-bolsters-profit",
+						"primaryCategory": "Markets",
+						"primarySite": "markets",
+						"eyebrowSite": "markets",
+						"readings": [
+							{
+								"url": "https://assets.bwbx.io/s3/readings/TBNU1MT9NJLT1773198379265.mp3",
+								"voice": "Matthew",
+								"durationMs": 179424
+							}
+						],
+						"links": {
+							"self": {
+								"href": "/wssmobile/v1/stories/TBKW5ET9NJLS00?updatedAt=2026-03-10T01:47:18.727Z"
+							}
+						},
+						"card": "article",
+						"contentTags": [
+							{
+								"id": "HU",
+								"type": "Country"
+							},
+							{
+								"id": "CN",
+								"type": "Country"
+							},
+							{
+								"id": "24667176",
+								"type": "Person"
+							},
+							{
+								"id": "Europe",
+								"type": "Region"
+							},
+							{
+								"id": "CNY:CUR",
+								"type": "Currency"
+							},
+							{
+								"id": "debt",
+								"type": "Topic"
+							},
+							{
+								"id": "bonds",
+								"type": "Topic"
+							},
+							{
+								"id": "banking",
+								"type": "Topic"
+							},
+							{
+								"id": "regulation",
+								"type": "Topic"
+							},
+							{
+								"id": "labor",
+								"type": "Topic"
+							},
+							{
+								"id": "artificial-intelligence",
+								"type": "Topic"
+							},
+							{
+								"id": "earnings",
+								"type": "Topic"
+							},
+							{
+								"id": "renewable-energy",
+								"type": "Topic"
+							},
+							{
+								"id": "energy-storage",
+								"type": "Topic"
+							},
+							{
+								"id": "200625:CH",
+								"type": "Company"
+							},
+							{
+								"id": "1211:HK",
+								"type": "Company"
+							},
+							{
+								"id": "300750:CH",
+								"type": "Company"
+							},
+							{
+								"id": "markets",
+								"type": "Classification"
+							},
+							{
+								"id": "finance",
+								"type": "Classification"
+							},
+							{
+								"id": "greener-living",
+								"type": "Topic"
+							},
+							{
+								"id": "government",
+								"type": "Topic"
+							},
+							{
+								"id": "industrials",
+								"type": "Topic"
+							},
+							{
+								"id": "esg-concerns",
+								"type": "Topic"
+							},
+							{
+								"id": "emerging-markets",
+								"type": "Topic"
+							},
+							{
+								"id": "Asia",
+								"type": "Region"
+							},
+							{
+								"id": "infrastructure",
+								"type": "Topic"
+							},
+							{
+								"id": "commodities-markets",
+								"type": "Topic"
+							},
+							{
+								"id": "HK",
+								"type": "Country"
+							},
+							{
+								"id": "brics",
+								"type": "Topic"
+							},
+							{
+								"id": "energy-industry",
+								"type": "Topic"
+							},
+							{
+								"id": "fixed-income",
+								"type": "Topic"
+							},
+							{
+								"id": "automotive",
+								"type": "Topic"
+							},
+							{
+								"id": "climate-change",
+								"type": "Topic"
+							},
+							{
+								"id": "esg",
+								"type": "Topic"
+							},
+							{
+								"id": "consumer-discretionary",
+								"type": "Topic"
+							},
+							{
+								"id": "currency",
+								"type": "Topic"
+							},
+							{
+								"id": "lifestyle",
+								"type": "Topic"
+							},
+							{
+								"id": "emerging-markets-economics",
+								"type": "Topic"
+							},
+							{
+								"id": "transportation",
+								"type": "Topic"
+							},
+							{
+								"id": "technology",
+								"type": "Classification"
+							}
+						],
+						"isMetered": true,
+						"meta": {
+							"newsletterToutLabel": null,
+							"newsletterSlug": null,
+							"terminalBlogId": null
+						}
+					}
+				},
+				{
+					"title": "HPE",
+					"story": {
+						"id": "2026-03-09/hpe-projects-sales-that-top-estimates-on-ai-hardware-demand",
+						"type": "article",
+						"internalID": "TBN8N6KK3NY800",
+						"title": "HPE Projects Sales That Top Estimates on AI Hardware Demand",
+						"summary": "",
+						"autoGeneratedSummary": "Hewlett Packard Enterprise Co. gave an outlook for revenue in the current quarter that exceeded analysts’ estimates, a sign the company is benefiting from solid demand for hardware that helps customers run AI workloads.",
+						"abstract": [],
+						"published": 1773087088,
+						"updatedAt": 1773087088,
+						"wordCount": 467,
+						"premium": false,
+						"secondaryBrands": [
+							"technology"
+						],
+						"byline": "Dina Bass",
+						"shortURL": "https://www.bloomberg.com/news/articles/2026-03-09/hpe-projects-sales-that-top-estimates-on-ai-hardware-demand",
+						"longURL": "https://www.bloomberg.com/news/articles/2026-03-09/hpe-projects-sales-that-top-estimates-on-ai-hardware-demand",
+						"primaryCategory": "Technology",
+						"primarySite": "technology",
+						"eyebrowSite": "technology",
+						"readings": [
+							{
+								"url": "https://assets.bwbx.io/s3/readings/TBN8N6KK3NY81773142862829.mp3",
+								"voice": "Matthew",
+								"durationMs": 173016
+							}
+						],
+						"authorHeadshot": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/idfahcnrlSQw/v3/80x80.webp",
+						"links": {
+							"self": {
+								"href": "/wssmobile/v1/stories/TBN8N6KK3NY800?updatedAt=2026-03-09T20:11:28.332Z"
+							}
+						},
+						"image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iWhRj7RpnbgE/v1/600x-1.webp",
+						"thumbnailImage": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iWhRj7RpnbgE/v1/360x-1.webp",
+						"aspectRatio": 1.5003752,
+						"card": "article",
+						"contentTags": [
+							{
+								"id": "17934535",
+								"type": "Person"
+							},
+							{
+								"id": "new-york",
+								"type": "Location"
+							},
+							{
+								"id": "chief-executive-officer",
+								"type": "Topic"
+							},
+							{
+								"id": "environment",
+								"type": "Topic"
+							},
+							{
+								"id": "earnings",
+								"type": "Topic"
+							},
+							{
+								"id": "hardware",
+								"type": "Topic"
+							},
+							{
+								"id": "artificial-intelligence",
+								"type": "Topic"
+							},
+							{
+								"id": "0947689D:IJ",
+								"type": "Company"
+							},
+							{
+								"id": "HPE:US",
+								"type": "Company"
+							},
+							{
+								"id": "greener-living",
+								"type": "Topic"
+							},
+							{
+								"id": "c-suite",
+								"type": "Topic"
+							},
+							{
+								"id": "utilities",
+								"type": "Topic"
+							},
+							{
+								"id": "emerging-markets",
+								"type": "Topic"
+							},
+							{
+								"id": "Asia",
+								"type": "Region"
+							},
+							{
+								"id": "ID",
+								"type": "Country"
+							},
+							{
+								"id": "infrastructure",
+								"type": "Topic"
+							},
+							{
+								"id": "telecommunication-services",
+								"type": "Topic"
+							},
+							{
+								"id": "US",
+								"type": "Region"
+							},
+							{
+								"id": "emerging-markets-economics",
+								"type": "Topic"
+							},
+							{
+								"id": "US",
+								"type": "Country"
+							},
+							{
+								"id": "technology",
+								"type": "Classification"
+							}
+						],
+						"isMetered": true,
+						"meta": {
+							"newsletterToutLabel": null,
+							"newsletterSlug": null,
+							"terminalBlogId": null
+						}
+					}
+				}
+			]
+		},
+		"recordId": "tech-company-earnings",
+		"weekend": {}
+	},
+	"scrapedAt": "2026-04-15T10:29:33.459Z",
+	"sourceUrl": "https://www.bloomberg.com/news/articles/2026-04-15/asml-raises-2026-sales-forecast-as-ai-investment-fuels-growth?srnd=homepage-europe"
+}
+```
